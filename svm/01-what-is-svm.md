@@ -49,7 +49,7 @@ This animation tries every possible tilt of the line and, for each tilt, builds 
 
 ## Why the name "support vectors"?
 
-Look at the circled points in the right-hand picture above. Only **those few points** touch the edges of the street. They hold the street in place, the way pillars *support* a roof.
+Look at the circled points in the left-hand side picture above. Only **those few points** touch the edges of the street. They hold the street in place, the way pillars *support* a roof.
 
 - Move a support vector and the street moves.
 - Move (or delete) any other point, as long as it stays outside the street, and **nothing changes**.
