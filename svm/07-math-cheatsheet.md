@@ -9,7 +9,7 @@
 ## 1. Model
 
 ```math
-f(x) = w\cdot x + b, \qquad \hat y = \operatorname{sign}\big(f(x)\big), \qquad y\in\{-1,+1\}
+f(x) = w\cdot x + b, \qquad \hat y = \text{sign}\big(f(x)\big), \qquad y\in\{-1,+1\}
 ```
 
 ## 2. Geometry ([Example 1](03-example-1-hard-margin-2-support-vectors.md))
