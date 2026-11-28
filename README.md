@@ -35,8 +35,8 @@ Each new idea is introduced only when an example *needs* it. You'll see the simp
 **Prefer running locally?**
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/backprop-to-basics.git
-cd backprop-to-basics
+git clone https://github.com/XenXeon/Backprop-to-Basics.git
+cd Backprop-to-Basics
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt

@@ -141,8 +141,8 @@ The RBF kernel measures **similarity**: $K = 1$ for identical points, falling to
 
 ## Try it yourself
 
-- [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR_USERNAME/backprop-to-basics/blob/main/svm/notebooks/01_svm_from_scratch.ipynb), section *"Example 4"*: the custom kernel above in scikit-learn.
-- [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR_USERNAME/backprop-to-basics/blob/main/svm/notebooks/02_svm_easy_dataset.ipynb): interactive γ and C sliders on moons and circles.
+- [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/XenXeon/Backprop-to-Basics/blob/main/svm/notebooks/01_svm_from_scratch.ipynb), section *"Example 4"*: the custom kernel above in scikit-learn.
+- [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/XenXeon/Backprop-to-Basics/blob/main/svm/notebooks/02_svm_easy_dataset.ipynb): interactive γ and C sliders on moons and circles.
 
 ---
 

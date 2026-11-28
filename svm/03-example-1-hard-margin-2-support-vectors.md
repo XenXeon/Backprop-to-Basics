@@ -161,7 +161,7 @@ Only the support vectors get a non-zero $\alpha$. Where do these numbers come fr
 
 ## Try it yourself
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR_USERNAME/backprop-to-basics/blob/main/svm/notebooks/01_svm_from_scratch.ipynb), section *"Example 1"*. It reproduces every number on this page with scikit-learn, in a few lines.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/XenXeon/Backprop-to-Basics/blob/main/svm/notebooks/01_svm_from_scratch.ipynb), section *"Example 1"*. It reproduces every number on this page with scikit-learn, in a few lines.
 
 ---
 

@@ -48,4 +48,4 @@ Every lesson page has **⬅ previous · home · next ➡** links at the top and 
 
 ## Colab links
 
-Write links as `https://colab.research.google.com/github/YOUR_USERNAME/backprop-to-basics/blob/main/<path>`, then run `python tools/set_github_repo.py <user>/<repo>` once to fill in the real repository everywhere.
+Write links as `https://colab.research.google.com/github/XenXeon/Backprop-to-Basics/blob/main/<path>`, then run `python tools/set_github_repo.py <user>/<repo>` once to fill in the real repository everywhere.

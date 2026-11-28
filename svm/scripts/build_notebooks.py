@@ -14,7 +14,7 @@ import nbformat as nbf
 
 HERE = Path(__file__).resolve().parent
 NB_DIR = HERE.parent / "notebooks"
-REPO = "YOUR_USERNAME/backprop-to-basics"   # replaced by tools/set_github_repo.py
+REPO = "XenXeon/Backprop-to-Basics"   # replaced by tools/set_github_repo.py
 BRANCH = "main"
 
 

@@ -220,7 +220,7 @@ This tiny change (the **box constraint**) is the only difference a solver sees b
 
 ## Try it yourself
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR_USERNAME/backprop-to-basics/blob/main/svm/notebooks/01_svm_from_scratch.ipynb), section *"Example 3"*. Drag a slider for C and watch the street, the slacks and the α's change.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/XenXeon/Backprop-to-Basics/blob/main/svm/notebooks/01_svm_from_scratch.ipynb), section *"Example 3"*. Drag a slider for C and watch the street, the slacks and the α's change.
 
 ---
 

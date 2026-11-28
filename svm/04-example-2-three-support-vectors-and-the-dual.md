@@ -233,7 +233,7 @@ And $b$ can be recovered from any support vector $s$: $b = y_s - w\cdot x_s$. Fo
 
 ## Try it yourself
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR_USERNAME/backprop-to-basics/blob/main/svm/notebooks/01_svm_from_scratch.ipynb), section *"Example 2"*. It solves this dual numerically and prints α = (1, 1/3, 2/3).
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/XenXeon/Backprop-to-Basics/blob/main/svm/notebooks/01_svm_from_scratch.ipynb), section *"Example 2"*. It solves this dual numerically and prints α = (1, 1/3, 2/3).
 
 ---
 
