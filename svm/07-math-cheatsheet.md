@@ -1,15 +1,39 @@
 # 7 · SVM math cheat-sheet
 
-> Every formula from the worked examples, in one place, in the order they build on each other. Each block links back to the example where it was introduced.
+> Every formula from the worked examples, in one place, in the order they build on each other. Each block links back to the example where it was introduced. The full definitions, with plain-English explanations, are on the [vocabulary page](02-vocabulary.md).
 
 [⬅ Example 4](06-example-4-kernel-trick.md) · [SVM home](README.md) · [Next: How computers solve SVMs ➡](08-how-computers-solve-svm.md)
 
 ---
 
+## 0. Key definitions (exam-style, one line each)
+
+| Term | Definition |
+|---|---|
+| [Linearly separable](02-vocabulary.md#linearly-separable) | $\exists\, w, b$ with $y_i(w\cdot x_i+b) > 0$ for all $i$. |
+| [Decision function](02-vocabulary.md#decision-function) | $f(x) = w\cdot x + b$; prediction $\hat y = \text{sign}(f(x))$. |
+| [Functional margin](02-vocabulary.md#functional-margin) | $y_i f(x_i)$; positive iff $x_i$ is correctly classified. |
+| [Geometric margin](02-vocabulary.md#geometric-margin) | $y_i f(x_i)/\lVert w\rVert$: signed distance from $x_i$ to the boundary. |
+| [Margin of a classifier](02-vocabulary.md#margin-of-a-classifier) | $\rho = \min_i y_if(x_i)/\lVert w\rVert$: distance to the closest training point. |
+| [Canonical form](02-vocabulary.md#canonical-form) | scaling of $(w,b)$ with $\min_i y_if(x_i) = 1$, so that $\rho = 1/\lVert w\rVert$. |
+| [Margin hyperplanes](02-vocabulary.md#positive-and-negative-margin-hyperplanes) | $H_\pm = \lbrace x : w\cdot x + b = \pm1\rbrace$. |
+| [Support vector](02-vocabulary.md#support-vector) | a training point with $\alpha_i > 0$ at the optimum. |
+| [Free / bounded SV](02-vocabulary.md#free-and-bounded-support-vectors) | $0<\alpha_i<C$ (on the margin) / $\alpha_i = C$ (on, inside or past the margin). |
+| [Slack variable](02-vocabulary.md#slack-variable) | $\xi_i\ge0$ with $y_if(x_i)\ge1-\xi_i$; at the optimum $\xi_i = \max(0, 1-y_if(x_i))$. |
+| [Hinge loss](02-vocabulary.md#hinge-loss) | $\max(0,\ 1 - y\,f(x))$. |
+| [C](02-vocabulary.md#regularisation-parameter-c) | weight of the total slack against $\tfrac12\lVert w\rVert^2$; upper bound on each $\alpha_i$. |
+| [Lagrangian](02-vocabulary.md#lagrangian) | $L = g_0(u) - \sum_i\alpha_ic_i(u)$ for constraints $c_i(u)\ge0$, $\alpha_i \ge 0$. |
+| [Dual problem](02-vocabulary.md#dual-problem) | $\max_{\alpha\ge0} \min_u L(u,\alpha)$. |
+| [Strong duality](02-vocabulary.md#weak-and-strong-duality) | optimal primal value = optimal dual value. |
+| [KKT conditions](02-vocabulary.md#kkt-conditions) | stationarity, primal feasibility, dual feasibility, complementary slackness. |
+| [Complementary slackness](02-vocabulary.md#complementary-slackness) | $\alpha_i\,c_i(u) = 0$ for every constraint. |
+| [Kernel](02-vocabulary.md#kernel) | $K(x,z) = \varphi(x)\cdot\varphi(z)$ for some feature map $\varphi$. |
+| [Valid (Mercer) kernel](02-vocabulary.md#valid-mercer-kernel) | symmetric $K$ whose Gram matrix is PSD for every finite point set. |
+
 ## 1. Model
 
 ```math
-f(x) = w\cdot x + b, \qquad \hat y = \text{sign}\big(f(x)\big), \qquad y\in\{-1,+1\}
+f(x) = w\cdot x + b, \qquad \hat y = \text{sign}\big(f(x)\big), \qquad y\in\lbrace -1,+1\rbrace
 ```
 
 ## 2. Geometry ([Example 1](03-example-1-hard-margin-2-support-vectors.md))
@@ -89,7 +113,7 @@ K(x,z)=\varphi(x)\cdot\varphi(z)
 | Name | $K(x,z)$ | Hyper-parameters |
 |---|---|---|
 | Linear | $x\cdot z$ | C |
-| Polynomial | $(\gamma\, x\cdot z+r)^d$ | C, d, γ, r |
+| Polynomial | $(\gamma\, x\cdot z+r)^p$ | C, degree p, γ, r |
 | RBF | $\exp(-\gamma\lVert x-z\rVert^2)$ | C, γ |
 
 ## 10. How the pieces connect

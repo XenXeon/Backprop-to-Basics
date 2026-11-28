@@ -34,6 +34,22 @@ def code(s, tags=None):
     return c
 
 
+VOCAB = "../02-vocabulary.md"
+
+
+def defs(rows):
+    """Markdown cell: a table of formal definitions, each linking to the vocabulary page."""
+    lines = ["### 📘 Definitions used in this notebook", "",
+             f"Each term links to its full entry (with a plain-English explanation) on the [vocabulary page]({VOCAB}).", "",
+             "| Term | Definition |", "|---|---|"]
+    lines += [f"| [{t}]({VOCAB}#{a}) | {d} |" for t, a, d in rows]
+    return md("\n".join(lines))
+
+
+def box(title, text):
+    return f"> 📘 **Definition: {title}.** {text}"
+
+
 SETUP = r'''
 import numpy as np
 import pandas as pd
@@ -94,6 +110,20 @@ This notebook is the companion to the lessons in the [SVM folder](../README.md).
 
 > **Running in Colab:** click *Runtime → Run all*. Everything needed is pre-installed.
 """),
+        defs([
+            ("Hard-margin SVM", "hard-margin-svm", r"$\min_{w,b}\tfrac12\lVert w\rVert^2$ s.t. $y_i(w\cdot x_i+b)\ge1$ for all $i$."),
+            ("Soft-margin SVM", "soft-margin-svm", r"$\min_{w,b,\xi}\tfrac12\lVert w\rVert^2 + C\sum_i\xi_i$ s.t. $y_i(w\cdot x_i+b)\ge1-\xi_i$, $\xi_i\ge0$."),
+            ("Slack variable", "slack-variable", r"$\xi_i\ge0$; at the optimum $\xi_i=\max(0,1-y_if(x_i))$."),
+            ("C", "regularisation-parameter-c", r"weight of the total slack against $\tfrac12\lVert w\rVert^2$; the upper bound on each $\alpha_i$."),
+            ("Lagrange multiplier", "lagrange-multiplier", r"$\alpha_i\ge0$ attached to the constraint of example $i$."),
+            ("Support vector", "support-vector", r"a training point with $\alpha_i>0$ at the optimum."),
+            ("Dual problem", "dual-problem", r"$\max_\alpha\sum_i\alpha_i-\tfrac12\sum_{i,j}\alpha_i\alpha_jy_iy_jK(x_i,x_j)$ s.t. $0\le\alpha_i\le C$, $\sum_i\alpha_iy_i=0$."),
+            ("Strong duality", "weak-and-strong-duality", "optimal primal value = optimal dual value."),
+            ("KKT conditions", "kkt-conditions", "stationarity, primal feasibility, dual feasibility, complementary slackness; necessary and sufficient for optimality of an SVM."),
+            ("Kernel", "kernel", r"$K(x,z)=\varphi(x)\cdot\varphi(z)$ for some feature map $\varphi$."),
+            ("SMO", "sequential-minimal-optimisation-smo", "iteratively optimise the dual over two multipliers at a time, in closed form, until KKT holds."),
+            ("Sub-gradient", "sub-gradient", r"$s$ with $J(v)\ge J(u)+s\cdot(v-u)$ for all $v$; replaces the gradient at kinks."),
+        ]),
         code(SETUP),
 
         # ------------------------------------------------------------ Ex 1
@@ -161,6 +191,10 @@ The dual problem from the lesson:
 $$\max_\alpha\ \sum_i\alpha_i-\tfrac12\sum_{i,j}\alpha_i\alpha_jy_iy_j\,K(x_i,x_j)\quad\text{s.t.}\quad 0\le\alpha_i\le C,\ \ \sum_i\alpha_iy_i=0$$
 
 `scipy.optimize.minimize` *minimises*, so we minimise the negative. `C=None` means hard margin (no upper bound).
+
+> 📘 **Definition: SLSQP** (*Sequential Least-Squares Quadratic Programming*). A general-purpose method in SciPy for minimising a smooth function subject to equality and inequality constraints and bounds. It repeatedly solves a quadratic approximation of the problem.
+>
+> 📘 **Definition: `dual_coef_`.** The scikit-learn attribute that stores $\alpha_i y_i$ for each support vector. So $\alpha_i$ = `abs(dual_coef_)`.
 """),
         code(r'''
 from scipy.optimize import minimize
@@ -329,6 +363,10 @@ plt.legend(); plt.show()
 ## Solver 2: SMO (how LIBSVM / `SVC` works)
 
 Pick the two α's that break the KKT conditions the most (the **maximal violating pair**, the rule LIBSVM is built on), solve that 2-variable problem with a formula, clip to $[0, C]$, repeat. The update is exactly the one in [lesson 08](../08-how-computers-solve-svm.md#one-smo-step): $\alpha_j \leftarrow \alpha_j + y_j(E_i - E_j)/\eta$.
+
+> 📘 **Definition: Error $E_k$.** $E_k = f(x_k) - y_k$, the current score minus the label.
+>
+> 📘 **Definition: Maximal violating pair.** Among the multipliers that may increase ($i$) or decrease ($j$) without leaving the box, the pair with the largest error gap $E_j - E_i$. When that gap is below a tolerance, every example satisfies KKT, and the current α is optimal.
 """),
         code(r'''
 def smo(X, y, C=1.0, kernel=linear_kernel, tol=1e-6, max_iter=100_000):
@@ -448,6 +486,19 @@ def nb_easy():
 The **Iris** dataset (150 flowers, 3 species, 4 measurements in cm) is the "hello world" of classification.
 We use only **two features** (petal length and width) so everything can be drawn.
 """),
+        defs([
+            ("Linearly separable", "linearly-separable", r"there exist $w,b$ with $y_i(w\cdot x_i+b)>0$ for every training example."),
+            ("Support vector", "support-vector", r"a training point with $\alpha_i>0$ at the optimum; the boundary depends only on these points."),
+            ("C", "regularisation-parameter-c", "the price per unit of margin violation in the soft-margin SVM."),
+            ("Training / test set", "training-validation-and-test-sets", "data used to fit the model / data held back, untouched, to measure performance on unseen examples."),
+            ("Accuracy", "accuracy-precision-recall-specificity", "fraction of examples classified correctly."),
+            ("k-fold cross-validation", "k-fold-cross-validation", "split the data into $k$ folds; train on $k-1$, score on the remaining one, rotate, and average the $k$ scores."),
+            ("Standardisation", "standardisation-feature-scaling", r"replace each feature $x_j$ by $(x_j-\mu_j)/\sigma_j$ using training-set mean and standard deviation."),
+            ("One-vs-one", "one-vs-one-and-one-vs-rest", "for $K$ classes, train one binary SVM per pair of classes ($K(K-1)/2$ in total) and predict by majority vote."),
+            ("Kernel", "kernel", r"$K(x,z)=\varphi(x)\cdot\varphi(z)$ for some feature map $\varphi$."),
+            ("RBF kernel", "rbf-gaussian-kernel", r"$K(x,z)=\exp(-\gamma\lVert x-z\rVert^2)$, $\gamma>0$."),
+            ("Overfitting", "overfitting-and-underfitting", "fitting the training data (including noise) much better than new data."),
+        ]),
         code(SETUP),
         code(r'''
 from sklearn.datasets import load_iris
@@ -499,6 +550,8 @@ print("after :", m_small.coef_[0].round(4), round(m_small.intercept_[0], 4), "  
 ## 2 · Harder case: *versicolor* vs *virginica* (they overlap)
 
 No line separates them perfectly, so we need a **soft margin** ([Example 3](../05-example-3-soft-margin.md)). We hold out 30% of the flowers to measure accuracy honestly.
+
+> 📘 **Definition: Stratified split.** A train/test split (or CV fold) in which each class makes up the same proportion of every part as of the whole dataset (`stratify=y`).
 """),
         code(r'''
 d = df[df.species.isin(["versicolor", "virginica"])]
@@ -641,6 +694,19 @@ def nb_real_world():
 
 > ⚠️ This is an educational exercise, not a medical tool.
 """),
+        defs([
+            ("Training / test set", "training-validation-and-test-sets", "data used to fit the model / data held back, untouched until the end, to estimate performance on unseen patients."),
+            ("Standardisation", "standardisation-feature-scaling", r"$x_j\mapsto(x_j-\mu_j)/\sigma_j$ with mean and standard deviation from the training set."),
+            ("Data leakage", "data-leakage", "using information from validation/test data during training or tuning; inflates scores."),
+            ("k-fold cross-validation", "k-fold-cross-validation", "average score over $k$ train/validate rotations of the training data."),
+            ("Hyperparameter", "hyperparameter", "a setting chosen before training, not learned (here C and γ)."),
+            ("Grid search", "grid-search", "cross-validate every combination of hyperparameter values in a grid and keep the best."),
+            ("Confusion matrix", "confusion-matrix", "2×2 table of counts TP, FP, TN, FN."),
+            ("Precision / recall / specificity", "accuracy-precision-recall-specificity", r"$\frac{TP}{TP+FP}$ / $\frac{TP}{TP+FN}$ / $\frac{TN}{TN+FP}$."),
+            ("ROC curve / AUC", "roc-curve-and-auc", "true-positive rate vs false-positive rate over all thresholds / area under that curve."),
+            ("Decision function", "decision-function", r"the SVM score $f(x)$; prediction is $\text{sign}(f(x))$."),
+            ("Class weights", "class-weights", r"per-class multipliers on C, so errors on one class cost more."),
+        ]),
         code(r'''
 import numpy as np
 import pandas as pd
@@ -681,6 +747,8 @@ plt.show()
 ## 2 · Train/test split
 
 We lock away **25%** of patients as a test set and don't touch it until the very end. `stratify=y` keeps the malignant/benign ratio the same in both parts.
+
+> 📘 **Definition: Stratified split.** A split in which each class makes up the same proportion of every part (train, test or CV fold) as of the whole dataset.
 """),
         code(r'''
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=42)
@@ -701,6 +769,10 @@ print("with scaling   :", cross_val_score(scaled, X_train, y_train, cv=cv).mean(
         md(r"""
 Putting the scaler **inside** the pipeline means that during cross-validation it's fitted on the training folds only, so no information leaks from the validation fold.
 
+> 📘 **Definition: Pipeline.** A chain of processing steps followed by a model (here `StandardScaler → SVC`) that is fitted and applied as one unit, so every step is fitted only on whatever data the whole pipeline is trained on.
+>
+> 📘 **Definition: Data leakage.** Any use of validation or test data while fitting or tuning the model (e.g. computing the scaler's mean and standard deviation on all data). It makes performance estimates over-optimistic.
+
 ## 4 · Linear SVM, and what it learned
 
 A linear SVM has one weight per feature. After standardising, larger $|w_j|$ means the feature pushes harder towards *malignant* (positive) or *benign* (negative).
@@ -720,6 +792,10 @@ plt.title("Largest linear-SVM weights (red → malignant, blue → benign)"); pl
 ## 5 · RBF SVM: tune C and γ together
 
 Grid search tries every (C, γ) pair with 5-fold CV and keeps the best. A **log-spaced** grid is standard, because these parameters act multiplicatively.
+
+> 📘 **Definition: Grid search.** For a finite set of values of each hyperparameter, evaluate **every** combination by cross-validation and select the combination with the best mean score. Then refit it on the whole training set.
+>
+> 📘 **Definition: Log-spaced grid.** Values whose logarithms are equally spaced, e.g. 0.1, 1, 10, 100: each is a constant **factor** larger than the last.
 """),
         code(r'''
 pipe = make_pipeline(StandardScaler(), SVC(kernel="rbf"))
@@ -746,6 +822,24 @@ plt.show()
 Read the heat-map like the γ/C picture in [lesson 06](../06-example-4-kernel-trick.md#the-rbf-kernels-γ). **Top-right** (huge γ) memorises the training data and generalises badly. **Bottom-left** (tiny C and γ) is too simple. There's a diagonal "ridge" of good settings.
 
 ## 6 · Final evaluation on the untouched test set
+
+We treat **malignant as the positive class** (label 1). The metrics below are defined as follows.
+
+> 📘 **Definition: Confusion matrix.** The 2×2 table of counts: **TP** (true positives: malignant, predicted malignant), **FN** (false negatives: malignant, predicted benign, a *missed cancer*), **FP** (false positives: benign, predicted malignant, a *false alarm*) and **TN** (true negatives: benign, predicted benign).
+>
+> 📘 **Definition: Accuracy.** $\frac{TP+TN}{TP+TN+FP+FN}$, the fraction of all predictions that are correct.
+>
+> 📘 **Definition: Precision.** $\frac{TP}{TP+FP}$: of the patients flagged malignant, the fraction that really are.
+>
+> 📘 **Definition: Recall (sensitivity, true-positive rate).** $\frac{TP}{TP+FN}$: of the truly malignant patients, the fraction the model catches.
+>
+> 📘 **Definition: Specificity (true-negative rate).** $\frac{TN}{TN+FP}$: of the truly benign patients, the fraction correctly cleared.
+>
+> 📘 **Definition: F1 score.** $\frac{2\cdot\text{precision}\cdot\text{recall}}{\text{precision}+\text{recall}}$, the harmonic mean of precision and recall.
+>
+> 📘 **Definition: Support** *(in the classification report)*. The number of test examples that truly belong to each class. Not to be confused with *support vectors*.
+>
+> 📘 **Definition: ROC curve and AUC.** The ROC curve plots recall against the false-positive rate $\frac{FP}{FP+TN}$ as the decision threshold on $f(x)$ sweeps over all values. AUC is the area under it: the probability that a random malignant case gets a higher score than a random benign one.
 """),
         code(r'''
 best = search.best_estimator_
@@ -782,7 +876,9 @@ print(f"accuracy inside the street : {(y_pred[uncertain] == y_test.to_numpy()[un
         md(r"""
 ### Missing a cancer is worse than a false alarm
 
-By default the threshold is $f(x) = 0$. Lowering it flags more patients as malignant: fewer **false negatives** (missed cancers), at the cost of more false positives. `class_weight="balanced"` (or a custom weight) does something similar during training by raising C for the rarer class.
+By default the threshold is $f(x) = 0$. Lowering it flags more patients as malignant: fewer **false negatives** (missed cancers), at the cost of more false positives.
+
+> 📘 **Definition: Decision threshold.** The value $t$ such that the model predicts positive when $f(x) > t$. The standard SVM uses $t = 0$. Moving $t$ trades recall against specificity. `class_weight="balanced"` (or a custom weight) does something similar during training by raising C for the rarer class.
 """),
         code(r'''
 rows = []
@@ -796,7 +892,9 @@ pd.DataFrame(rows)
         md(r"""
 ## 8 · A picture for intuition (2-D projection)
 
-The real SVM lives in 30 dimensions. To *see* something, we squash the data to 2-D with PCA (covered in its own folder later) and train an SVM there. This is for intuition only; the real model above uses all 30 features.
+The real SVM lives in 30 dimensions. To *see* something, we squash the data to 2-D with PCA (covered in its own folder later) and train an SVM there.
+
+> 📘 **Definition: Principal component analysis (PCA).** A linear transformation that projects the (centred) data onto orthogonal directions, the *principal components*, ordered by how much of the data's variance they capture. Keeping the first two gives the 2-D view that preserves the most variance. This is for intuition only; the real model above uses all 30 features.
 """),
         code(r'''
 from sklearn.decomposition import PCA
@@ -855,6 +953,14 @@ This shows three things the breast-cancer notebook didn't:
 * **Raw pixels as features**: an RBF SVM works well with no hand-made features.
 * **Looking at the mistakes.**
 """),
+        defs([
+            ("One-vs-one", "one-vs-one-and-one-vs-rest", "for $K$ classes, train one binary SVM per pair of classes ($K(K-1)/2 = 45$ for 10 digits) and predict by majority vote."),
+            ("Support vector", "support-vector", r"a training example with $\alpha_i>0$; here, the hardest-to-classify images."),
+            ("RBF kernel", "rbf-gaussian-kernel", r"$K(x,z)=\exp(-\gamma\lVert x-z\rVert^2)$; similarity between two images' pixel vectors."),
+            ("Grid search", "grid-search", "cross-validate every (C, γ) combination in a grid and keep the best."),
+            ("Confusion matrix", "confusion-matrix", "for $K$ classes, the $K\times K$ table whose entry $(i, j)$ counts examples of true class $i$ predicted as class $j$."),
+            ("Accuracy", "accuracy-precision-recall-specificity", "fraction of test images classified correctly."),
+        ]),
         code(r'''
 import numpy as np
 import matplotlib.pyplot as plt

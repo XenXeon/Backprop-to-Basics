@@ -8,7 +8,8 @@ Use [`svm/`](svm/README.md) as the reference implementation. Every topic should 
 2. **Hand-solvable numbers.** Design example data so the answers are clean fractions. Check them with a library *before* writing the lesson.
 3. **Picture before formula.** Every lesson opens with a figure or animation.
 4. **Every number is reproducible.** Every hand calculation appears again in notebook 01 and matches.
-5. **Plain English first, then the symbol.** Each term is defined once in the vocabulary page and linked from where it's used.
+5. **Every term gets a formal definition *and* a plain-English explanation.** The vocabulary page has both for every term. Each lesson also repeats the formal definition in a `> 📘 **Definition: …**` box at the point where the term is first used, so nobody has to guess what a word means. This includes general terms the topic relies on (dot product, convexity, cross-validation, precision…), not just the algorithm's own words.
+6. **Notebooks define their terms too.** Each notebook starts with a "📘 Definitions used in this notebook" table (`defs([...])` in `build_notebooks.py`) and adds a `📘` box for any term first used there.
 
 ## Lesson checklist
 
@@ -16,8 +17,8 @@ Use [`svm/`](svm/README.md) as the reference implementation. Every topic should 
 |---|---|
 | `README.md` | learning-path table, notebook table with Colab badges, "how the examples build" diagram, prerequisites, further reading |
 | `01-intuition.md` | the problem, the one-sentence idea, an animation, takeaways |
-| `02-vocabulary.md` | tables: term · plain English · formula · first used in |
-| `03…` worked examples | data table → figure → numbered steps → verification table → "the formula behind it" → "why this won't always work" → Colab link |
+| `02-vocabulary.md` | index table, then one `####` entry per term: 📘 formal definition (with formula) · 💬 in plain English · first used in |
+| `03…` worked examples | data table → figure → numbered steps (each new term in a 📘 definition box) → verification table → "the formula behind it" → "why this won't always work" → Colab link |
 | math cheat-sheet | every formula, each linking back to its example |
 | how computers do it | real algorithms, complexity table, practitioner's checklist, which library class to use |
 | exercises | 6–10 problems, ⭐ difficulty, solutions in `<details>` |

@@ -49,7 +49,7 @@ jupyter notebook
 <topic>/
 ├── README.md                ← learning path, notebook links, prerequisites
 ├── 01-intuition.md          ← what it is and why, with pictures
-├── 02-vocabulary.md         ← every term: plain English + formula + where it's used
+├── 02-vocabulary.md         ← every term: formal definition + plain English + where it's used
 ├── 03..0N-example-*.md      ← worked examples, simplest first, solved by hand
 ├── 0N-math-cheatsheet.md    ← all formulas on one page
 ├── 0N-how-computers-*.md    ← real algorithms, complexity, practical tips

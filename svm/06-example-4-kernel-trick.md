@@ -20,6 +20,8 @@ In 1-D a "straight line" boundary is a single cut point: left of it is one class
 
 What we'd like is a rule like "**−1 if $|x|$ is small, +1 if $|x|$ is large**". That's not a straight line in $x$, but it *is* a straight line in $x^2$.
 
+> 📘 **Definition: Non-linearly separable.** A dataset that is not [linearly separable](02-vocabulary.md#linearly-separable): no hyperplane $w\cdot x + b = 0$ puts every example on its correct side.
+
 ## Part B · Lift the data
 
 Give each point a second coordinate, $x^2$. This is a **feature map**:
@@ -27,6 +29,8 @@ Give each point a second coordinate, $x^2$. This is a **feature map**:
 ```math
 \varphi(x) = (x,\ x^2)
 ```
+
+> 📘 **Definition: Feature map and feature space.** A *feature map* is a function $\varphi:\mathbb{R}^d\to\mathcal{F}$ that sends each input to a new space $\mathcal{F}$ equipped with a dot product, the *feature space*. $\mathcal{F}$ is usually higher-dimensional, possibly infinite-dimensional. Here $d = 1$ and $\mathcal{F} = \mathbb{R}^2$.
 
 | $x$ | −3 | −2 | −1 | 0 | 1 | 2 | 3 |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -84,7 +88,13 @@ Look at the dual problem and the prediction formula from [Example 2](04-example-
 \varphi(x)\cdot\varphi(z) = (x, x^2)\cdot(z, z^2) = xz + x^2z^2 \;=:\; K(x, z)
 ```
 
-$K$ is a **kernel**: a function of the *original* numbers that equals the dot product in the lifted space. So we can write the prediction without ever building $\varphi$:
+$K$ is a **kernel**: a function of the *original* numbers that equals the dot product in the lifted space.
+
+> 📘 **Definition: Kernel.** A function $K:\mathbb{R}^d\times\mathbb{R}^d\to\mathbb{R}$ for which there is a feature map $\varphi$ with $K(x,z) = \varphi(x)\cdot\varphi(z)$ for all $x, z$.
+>
+> 📘 **Definition: Kernel trick.** In an algorithm that uses the data **only** through dot products $x_i\cdot x_j$, replace every dot product by $K(x_i, x_j)$. The algorithm then works in the feature space of $K$ without ever computing $\varphi$. For the SVM, the dual becomes $\max_\alpha \sum_i\alpha_i - \tfrac12\sum_{i,j}\alpha_i\alpha_jy_iy_jK(x_i,x_j)$ with the same constraints.
+
+So we can write the prediction without ever building $\varphi$:
 
 ```math
 f(x) = \sum_{i\in SV}\alpha_i\,y_i\,K(x_i, x) + b
@@ -118,24 +128,40 @@ The same idea in 2-D: circles become separable once we add $z = x_1^2 + x_2^2$:
 | Kernel | $K(x, z)$ | Feature space | When to use |
 |---|---|---|---|
 | **Linear** | $x\cdot z$ | the original features | lots of features (text), or the data is roughly linear. Fast. |
-| **Polynomial** | $(x\cdot z + r)^d$ | all products of features up to degree $d$ | feature interactions matter |
+| **Polynomial** | $(\gamma\, x\cdot z + r)^p$ | all products of features up to degree $p$ | feature interactions matter |
 | **RBF / Gaussian** | $\exp\left(-\gamma\lVert x-z\rVert^2\right)$ | infinite-dimensional | **default choice** for non-linear problems |
 | **Sigmoid** | $\tanh(\kappa\, x\cdot z + r)$ | (not always a valid kernel) | rarely; historical link to neural nets |
 
-Our example's kernel $xz + x^2z^2$ is a cousin of the polynomial kernel with $d = 2$.
+Our example's kernel $xz + x^2z^2$ is a cousin of the polynomial kernel with $p = 2$.
 
-> **What makes a valid kernel?** $K$ must equal a dot product in *some* space. Equivalently (**Mercer's condition**), the kernel matrix $K_{ij} = K(x_i, x_j)$ must be symmetric and positive semi-definite for any set of points. Then the dual stays convex and has one best answer.
+> 📘 **Definition: Linear kernel.** $K(x,z) = x\cdot z$ (feature map $\varphi(x) = x$, i.e. no lifting).
+>
+> 📘 **Definition: Polynomial kernel.** $K(x,z) = (\gamma\,x\cdot z + r)^p$ with degree $p\in\lbrace 1,2,\dots\rbrace$, $\gamma>0$ and $r\ge0$. Its feature space contains all products of up to $p$ of the original features.
+>
+> 📘 **Definition: RBF (Gaussian) kernel.** $K(x,z) = \exp\left(-\gamma\lVert x-z\rVert^2\right)$ with $\gamma>0$; "RBF" means *radial basis function*, because $K$ depends only on the distance $\lVert x - z\rVert$. Its feature space is infinite-dimensional.
+
+**What makes a valid kernel?**
+
+> 📘 **Definition: Positive semi-definite (PSD) matrix.** A symmetric matrix $M$ with $v^\top M v\ge 0$ for every vector $v$ (equivalently, all eigenvalues ≥ 0).
+>
+> 📘 **Definition: Valid (Mercer) kernel.** A symmetric function $K$ such that for **every** finite set of points $x_1,\dots,x_n$ the kernel matrix $K_{ij} = K(x_i,x_j)$ is positive semi-definite (*Mercer's condition*). Exactly these functions can be written as $\varphi(x)\cdot\varphi(z)$ for some feature map. For a valid kernel, the SVM dual stays convex and has a global optimum.
 
 ![Kernels compared](images/06_kernels_compare.png)
 
 ### The RBF kernel's γ
 
-The RBF kernel measures **similarity**: $K = 1$ for identical points, falling towards 0 as they move apart. **γ** controls how fast it falls:
+The RBF kernel measures **similarity**: $K = 1$ for identical points, falling towards 0 as they move apart. **γ** controls how fast it falls.
+
+> 📘 **Definition: γ (gamma).** The positive parameter in the RBF kernel $e^{-\gamma\lVert x-z\rVert^2}$. The quantity $1/\sqrt{\gamma}$ acts as a length scale: points much farther apart than that have $K\approx0$ and so barely influence each other. Like C, γ is a hyperparameter.
+
+In practice:
 
 - **small γ**: each point influences a wide area, giving a smooth, almost linear boundary (may underfit)
 - **large γ**: each point only influences its immediate neighbourhood, giving wiggly islands around training points (overfits)
 
-γ and C interact, so they're tuned **together** with a grid search:
+γ and C interact, so they're tuned **together** with a grid search.
+
+> 📘 **Definition: Grid search.** Evaluating every combination of hyperparameter values from a predefined grid (e.g. all pairs from $C\in\lbrace0.1,1,10,100\rbrace$ and $\gamma\in\lbrace0.01,0.1,1,10\rbrace$) with cross-validation, and keeping the combination with the best score.
 
 ![RBF: gamma vs C](images/06_rbf_gamma_C.png)
 

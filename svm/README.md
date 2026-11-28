@@ -11,7 +11,7 @@ Work through these in order. Each page ends with a link to the next one.
 | # | Lesson | What you'll learn | New ideas |
 |:-:|---|---|---|
 | 1 | [What is an SVM?](01-what-is-svm.md) | The "widest street" intuition | classifier, margin, support vectors |
-| 2 | [Vocabulary](02-vocabulary.md) | Every SVM term in one picture (a reference page) | hyperplane, ±1 margins, slack, C, α, kernel… |
+| 2 | [Vocabulary](02-vocabulary.md) | The formal definition of every term, each with a plain-English explanation (a reference page) | hyperplane, ±1 margins, slack, C, α, kernel… |
 | 3 | [Example 1: hard margin, 2 support vectors](03-example-1-hard-margin-2-support-vectors.md) | Solve an SVM with geometry, by hand | margin width $2/\lVert w\rVert$, primal problem |
 | 4 | [Example 2: 3 support vectors and the dual](04-example-2-three-support-vectors-and-the-dual.md) | Why the shortcut fails; the method that always works | Lagrange multipliers, **KKT**, **dual problem** |
 | 5 | [Example 3: soft margin](05-example-3-soft-margin.md) | Handling noisy, overlapping data | **slack ξ**, **C**, **hinge loss**, $0\le\alpha\le C$ |

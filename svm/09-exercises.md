@@ -6,6 +6,34 @@
 
 ---
 
+### Exercise 0 · Definitions (⭐, do this first)
+
+Write the precise definition of each term, with its formula, without looking. Then compare with the solution (or the [vocabulary page](02-vocabulary.md)).
+
+1. Linearly separable dataset
+2. Functional margin and geometric margin of an example
+3. Canonical form of $(w, b)$, and the positive and negative margin hyperplanes
+4. Support vector (the precise, α-based version) and free vs bounded support vector
+5. Slack variable, and the hinge loss
+6. The four KKT conditions for the hard-margin SVM
+7. Strong duality
+8. Kernel, and a valid (Mercer) kernel
+
+<details><summary>Solution</summary>
+
+1. $\lbrace(x_i, y_i)\rbrace$ is linearly separable if there exist $w, b$ with $y_i(w\cdot x_i+b) > 0$ for every $i$.
+2. Functional margin: $y_i(w\cdot x_i + b)$. Geometric margin: $y_i(w\cdot x_i + b)/\lVert w\rVert$, the signed distance from $x_i$ to the boundary.
+3. $(w,b)$ is in canonical form if $\min_i y_i(w\cdot x_i+b) = 1$. Then $H_+ = \lbrace x: w\cdot x + b = +1\rbrace$ and $H_- = \lbrace x: w\cdot x+b=-1\rbrace$.
+4. A support vector is a training point with $\alpha_i > 0$ in the optimal dual solution. It is free if $0<\alpha_i<C$ (then $y_if(x_i) = 1$), and bounded if $\alpha_i = C$ (then $y_if(x_i)\le1$).
+5. Slack: $\xi_i\ge0$ with $y_i(w\cdot x_i+b)\ge1-\xi_i$; at the optimum $\xi_i = \max(0, 1-y_if(x_i))$. Hinge loss: $\max(0,\ 1-y\,f(x))$.
+6. Stationarity: $w = \sum_i\alpha_iy_ix_i$ and $\sum_i\alpha_iy_i = 0$. Primal feasibility: $y_i(w\cdot x_i+b)\ge1$. Dual feasibility: $\alpha_i\ge0$. Complementary slackness: $\alpha_i\big[y_i(w\cdot x_i+b)-1\big] = 0$.
+7. The optimal value of the dual problem equals the optimal value of the primal problem (zero duality gap).
+8. A kernel is a function with $K(x,z) = \varphi(x)\cdot\varphi(z)$ for some feature map $\varphi$. $K$ is a valid (Mercer) kernel if it is symmetric and its Gram matrix $[K(x_i,x_j)]$ is positive semi-definite for every finite set of points.
+
+</details>
+
+---
+
 ### Exercise 1 · Reading a model (⭐)
 
 An SVM has $w = (2, -1)$ and $b = 1$.
