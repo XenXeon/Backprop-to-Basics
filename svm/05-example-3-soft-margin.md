@@ -147,7 +147,7 @@ plus, as before, $w = \sum\alpha_iy_ix_i$ and $\sum \alpha_i y_i = 0$.
 **Stationarity:**
 
 ```math
-w = a\,(3,3) - a\,(1,1) + 1\cdot(1.5,1.5) - 1\cdot(2.5,2.5) = (2a - 1)\,(1, 1) \stackrel{!}{=} \left(\tfrac12, \tfrac12\right) \;\Longrightarrow\; a = \tfrac34
+w = a\,(3,3) - a\,(1,1) + 1\cdot(1.5,1.5) - 1\cdot(2.5,2.5) = (2a - 1)\,(1, 1) = \left(\tfrac12, \tfrac12\right) \;\Longrightarrow\; a = \tfrac34
 ```
 
 $0 \le \tfrac34 \le C = 1$ ✓. Every row of the table is satisfied ✓, so **Candidate 1 is the optimum for C = 1.**
@@ -159,7 +159,7 @@ $0 \le \tfrac34 \le C = 1$ ✓. Every row of the table is satisfied ✓, so **Ca
 Now A, D, O₁, O₂ all have $\xi>0$, so they all get $\alpha = C = 0.1$. B, C, E, F are exactly on the margin lines. By symmetry give each of them the same $\beta$. Balance holds automatically (two of each class), and
 
 ```math
-w = 0.1\big[(3,3)+(1.5,1.5)-(1,1)-(2.5,2.5)\big] + \beta\big[(4,3)+(3,4)-(0,1)-(1,0)\big] = (0.1 + 6\beta)(1,1) \stackrel{!}{=} \left(\tfrac13,\tfrac13\right)
+w = 0.1\big[(3,3)+(1.5,1.5)-(1,1)-(2.5,2.5)\big] + \beta\big[(4,3)+(3,4)-(0,1)-(1,0)\big] = (0.1 + 6\beta)(1,1) = \left(\tfrac13,\tfrac13\right)
 ```
 
 so $\beta = \tfrac{7}{180} \approx 0.039$, which is between 0 and $C = 0.1$ ✓. **Candidate 2 is the optimum for C = 0.1.**

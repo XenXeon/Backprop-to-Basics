@@ -45,6 +45,7 @@ Every lesson page has **⬅ previous · home · next ➡** links at the top and 
 
 - Display math: fenced ```` ```math ```` blocks (most robust).
 - Inline math: `$...$`. Use `\lVert w \rVert` instead of `\|w\|`, and `\lbrace \rbrace` instead of `\{ \}`.
+- GitHub blocks some macros (e.g. `\phantom`) and shows a red error box instead. After pushing, scroll through each page to check.
 
 ## Colab links
 

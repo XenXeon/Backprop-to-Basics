@@ -48,7 +48,7 @@ Call the lifted coordinates $z = (z_1, z_2) = (x, x^2)$.
 ```math
 \begin{aligned}
 \varphi(2) = (2, 4),\ y=+1:&\quad 4w_2 + b = +1\\
-\varphi(1) = (1, 1),\ y=-1:&\quad \phantom{4}w_2 + b = -1
+\varphi(1) = (1, 1),\ y=-1:&\quad 1w_2 + b = -1
 \end{aligned}
 \qquad\Longrightarrow\qquad 3w_2 = 2,\quad
 \boxed{\,w = \left(0,\ \tfrac23\right),\quad b = -\tfrac53\,}

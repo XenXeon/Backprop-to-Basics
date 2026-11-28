@@ -83,7 +83,7 @@ Each support vector lies exactly on its margin line, $y_i(w\cdot x_i + b) = 1$. 
 ```math
 \begin{aligned}
 \text{A}(1,1),\ y=-1:&\quad w_1 + w_2 + b = -1 \\
-\text{E}(0,4),\ y=+1:&\quad \phantom{w_1 +{}} 4w_2 + b = +1 \\
+\text{E}(0,4),\ y=+1:&\quad 0w_1 + 4w_2 + b = +1 \\
 \text{F}(3,1),\ y=+1:&\quad 3w_1 + w_2 + b = +1
 \end{aligned}
 ```
