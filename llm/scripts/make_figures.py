@@ -692,11 +692,96 @@ def fig_memory_budget():
     save(fig, "11_memory_budget.png")
 
 
+# Milestones for the history page (lesson 13). (year as a decimal, label, era)
+TIMELINE = [
+    (2003.0, "Neural language\nmodel (Bengio)", 0),
+    (2013.0, "word2vec", 0),
+    (2014.7, "seq2seq +\nattention", 0),
+    (2017.5, "Transformer", 1),
+    (2018.45, "GPT-1\n117M", 1),
+    (2018.8, "BERT", 1),
+    (2019.1, "GPT-2\n1.5B", 1),
+    (2020.4, "GPT-3 175B\nscaling laws", 1),
+    (2022.2, "Chinchilla,\nInstructGPT", 2),
+    (2022.9, "ChatGPT", 2),
+    (2023.2, "GPT-4, Claude,\nLlama", 2),
+    (2023.95, "Mixtral\n(MoE)", 2),
+    (2024.2, "Claude 3,\nGemini 1.5 (1M ctx)", 2),
+    (2024.7, "o1: thinking\nbefore answering", 3),
+    (2025.05, "DeepSeek-R1\n(open RL reasoning)", 3),
+    (2025.4, "Claude 4,\ncoding agents", 3),
+    (2026.45, "Claude Fable 5", 3),
+    (2026.85, "Opus 5.5,\nFable 5.2", 3),
+]
+ERAS = [("before transformers", GREY), ("pre-training + scale", BLUE),
+        ("assistants (RLHF)", ORANGE), ("reasoning + agents", GREEN)]
+
+
+def fig_timeline():
+    fig, ax = plt.subplots(figsize=(15, 5.2))
+    # compress the slow early years so the recent ones get room
+    def x(y):
+        return np.where(np.asarray(y) < 2017, 2017 - (2017 - np.asarray(y)) * 0.35, y)
+    ax.axhline(0, color="k", lw=1.5, zorder=1)
+    for i, (yr, label, era) in enumerate(TIMELINE):
+        c = ERAS[era][1]
+        up = 1 if i % 2 == 0 else -1
+        h = up * (1.0 + 0.85 * ((i // 2) % 2))
+        ax.plot([x(yr), x(yr)], [0, h], color=c, lw=1.2, zorder=1)
+        ax.scatter([x(yr)], [0], s=60, color=c, zorder=3, edgecolor="k")
+        ax.text(x(yr), h + 0.08 * up, label, ha="center", va="bottom" if up > 0 else "top", fontsize=8.5,
+                bbox=dict(boxstyle="round,pad=0.25", fc="white", ec=c, lw=1.2))
+    ticks = [2003, 2010, 2013, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    ax.set_xticks(x(ticks), [str(t) for t in ticks])
+    ax.set_xlim(x(2002.3), 2027.4); ax.set_ylim(-3.2, 3.2); ax.set_yticks([])
+    for s in ["left", "right", "top"]:
+        ax.spines[s].set_visible(False)
+    ax.axvline(x(2016.9), color="k", ls=":", lw=0.8)
+    ax.text(x(2009.5), -2.9, "(years before 2017 drawn compressed)", fontsize=8, ha="center", color=GREY)
+    for name, c in ERAS:
+        ax.scatter([], [], color=c, s=60, edgecolor="k", label=name)
+    ax.legend(loc="upper left", fontsize=8.5, frameon=True, ncol=4, bbox_to_anchor=(0, 1.08))
+    fig.tight_layout()
+    save(fig, "13_timeline.png")
+
+
+def fig_growth():
+    fig, axes = plt.subplots(1, 2, figsize=(13, 4.6))
+    # training compute (FLOP): GPT-2 Epoch AI estimate; GPT-3 paper; Chinchilla 6ND;
+    # GPT-4 Epoch AI estimate (low precision); Llama 3.1 405B reported by Meta
+    comp = [(2019.1, 1.9e21, "GPT-2"), (2020.4, 3.14e23, "GPT-3"), (2022.25, 5.9e23, "Chinchilla"),
+            (2023.2, 2.1e25, "GPT-4 (estimate)"), (2024.55, 3.8e25, "Llama 3.1 405B")]
+    a = axes[0]
+    a.plot([c[0] for c in comp], [c[1] for c in comp], "o-", color=BLUE)
+    for yr, f, n in comp:
+        a.annotate(n, (yr, f), textcoords="offset points", xytext=(6, -12 if n == "Chinchilla" else 6), fontsize=9)
+    a.set_yscale("log"); a.set_ylim(1e21, 3e26); a.set_xlim(2018.7, 2025.6)
+    a.set_xlabel("year"); a.set_ylabel("training compute (FLOP)")
+    a.set_title("Training compute: ~10 000× from GPT-2 to GPT-4")
+    a.text(2018.85, 1.5e26, "today's frontier models: not published", fontsize=8.5, color=GREY)
+    # context window (tokens)
+    ctx = [(2018.45, 512, "GPT-1"), (2019.1, 1024, "GPT-2"), (2020.4, 2048, "GPT-3"), (2023.2, 32768, "GPT-4 (32K)"),
+           (2023.5, 100_000, "Claude 2"), (2024.15, 1_000_000, "Gemini 1.5"), (2024.2, 200_000, "Claude 3"),
+           (2026.72, 1_000_000, "Claude Opus 5.5")]
+    b = axes[1]
+    b.plot([c[0] for c in ctx], [c[1] for c in ctx], "o", color=ORANGE, ms=8, mec="k")
+    for yr, t, n in ctx:
+        off = {"Gemini 1.5": (-70, 4), "Claude 2": (-58, 2), "Claude 3": (8, -4), "Claude Opus 5.5": (-100, -16), "GPT-1": (8, -4)}.get(n, (6, 4))
+        b.annotate(n, (yr, t), textcoords="offset points", xytext=off, fontsize=9)
+    b.set_yscale("log"); b.set_ylim(300, 3e6); b.set_xlim(2018, 2027.2)
+    b.set_xlabel("year"); b.set_ylabel("context window (tokens)")
+    b.set_title("Context window: 512 tokens → 1 million (~2 000×)")
+    for t, lab in [(750, "≈ 1 page"), (75_000, "≈ a novel"), (750_000, "≈ a large codebase")]:
+        b.axhline(t, color=GREY, ls=":", lw=0.8); b.text(2018.1, t * 1.12, lab, fontsize=8, color=GREY, ha="left")
+    fig.tight_layout()
+    save(fig, "13_growth.png")
+
+
 ALL = [fig_next_token_loop, fig_llm_pipeline, fig_bigram, fig_bigram_sampling, fig_bpe, fig_embeddings,
        fig_attention_by_hand, fig_attention_steps_gif, fig_attention_patterns, fig_transformer_block,
        fig_positional_encoding, fig_layernorm, fig_memory_map, fig_kv_memory, fig_superposition,
        fig_kv_cache_gif, fig_gradient_steps_gif, fig_rlhf, fig_temperature_gif, fig_top_k_top_p,
-       fig_chain_of_thought, fig_induction_gif, fig_memory_budget]
+       fig_chain_of_thought, fig_induction_gif, fig_memory_budget, fig_timeline, fig_growth]
 
 if __name__ == "__main__":
     wanted = sys.argv[1:]

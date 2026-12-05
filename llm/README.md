@@ -22,6 +22,7 @@ Work through these in order. Each page ends with a link to the next one.
 | 10 | [Math cheat-sheet](10-math-cheatsheet.md) | All formulas on one page | |
 | 11 | [How computers run LLMs](11-how-computers-run-llms.md) | GPUs, FLOPs vs memory bandwidth, KV cache, FlashAttention, quantisation, MoE, LoRA | batching, speculative decoding, parallelism |
 | 12 | [Exercises](12-exercises.md) | 11 problems with full solutions | |
+| 13 | [A short history of LLMs](13-history-and-timeline.md) | A timeline from n-grams to today's frontier models, why each step made models better, and GPT-1 vs Claude Opus 5.5 / Fable 5.2 side by side | scaling laws, in-context learning, RLHF, reasoning models |
 
 ## 💻 Notebooks (run them in your browser, nothing to install)
 
@@ -51,7 +52,7 @@ flowchart TD
 
 ```
 llm/
-├── 01-what-is-an-llm.md … 12-exercises.md   ← lessons (read in order)
+├── 01-what-is-an-llm.md … 13-history-and-timeline.md   ← lessons (read in order)
 ├── notebooks/                               ← Colab notebooks (saved with outputs)
 ├── images/                                  ← all figures and GIF animations
 └── scripts/

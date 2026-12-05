@@ -2,7 +2,7 @@
 
 > Pencil and paper first, then open the solution. Each exercise mirrors one of the worked examples. You can check any numeric answer in the [from-scratch notebook](notebooks/01_llm_from_scratch.ipynb) by changing the numbers in the matching section.
 
-[⬅ How computers run LLMs](11-how-computers-run-llms.md) · [LLM home](README.md)
+[⬅ How computers run LLMs](11-how-computers-run-llms.md) · [LLM home](README.md) · [Next: A short history of LLMs ➡](13-history-and-timeline.md)
 
 ---
 
@@ -205,4 +205,4 @@ The next-token distribution is $(0.4, 0.3, 0.2, 0.1)$. (a) Apply top-k with $k =
 
 ---
 
-[⬅ How computers run LLMs](11-how-computers-run-llms.md) · [LLM home](README.md)
+[⬅ How computers run LLMs](11-how-computers-run-llms.md) · [LLM home](README.md) · [Next: A short history of LLMs ➡](13-history-and-timeline.md)
