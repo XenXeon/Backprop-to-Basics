@@ -2,7 +2,7 @@
 
 > Every idea in this course was invented by someone, at some point, to fix a problem with what came before. This page puts them in order: **what changed, when, and why it made models better**. It ends with a side-by-side comparison of the first GPT and today's frontier models, such as Claude Opus and Claude Fable.
 
-[⬅ Exercises](12-exercises.md) · [LLM home](README.md)
+[⬅ Exercises](12-exercises.md) · [LLM home](README.md) · [Next: Agentic AI ➡](../agents/README.md)
 
 ---
 
@@ -178,4 +178,4 @@ Pre-training only imitates text that already exists, and the internet has few lo
 
 ---
 
-[⬅ Exercises](12-exercises.md) · [LLM home](README.md)
+[⬅ Exercises](12-exercises.md) · [LLM home](README.md) · [Next: Agentic AI ➡](../agents/README.md)

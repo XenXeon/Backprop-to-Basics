@@ -24,6 +24,8 @@ Work through these in order. Each page ends with a link to the next one.
 | 12 | [Exercises](12-exercises.md) | 11 problems with full solutions | |
 | 13 | [A short history of LLMs](13-history-and-timeline.md) | A timeline from n-grams to today's frontier models, why each step made models better, and GPT-1 vs Claude Opus 5.5 / Fable 5.2 side by side | scaling laws, in-context learning, RLHF, reasoning models |
 
+**Continue with [Agentic AI (LLMs continued)](../agents/README.md):** tools, agents, context windows, images and PDFs, skills and MCP.
+
 ## 💻 Notebooks (run them in your browser, nothing to install)
 
 | Notebook | What it does | Run |

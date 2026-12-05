@@ -14,6 +14,7 @@ Each new idea is introduced only when an example *needs* it. You'll see the simp
 |---|---|:-:|
 | **Support Vector Machines** (hard and soft margin, dual, kernels, SMO) | [`svm/`](svm/README.md) | ✅ complete |
 | **Large Language Models and Transformers** (tokens, embeddings, attention, every layer of a transformer, where memory lives, training with RLHF, how ChatGPT generates and reasons, a history from GPT-1 to today's frontier models) | [`llm/`](llm/README.md) | ✅ complete |
+| **Agentic AI (LLMs continued)** (tool calling, the agent loop, context windows and memory, how models read images and PDFs, making files and media, skills, MCP, sub-agents, safety) | [`agents/`](agents/README.md) | ✅ complete |
 | Linear Regression | `linear-regression/` | 🔜 planned |
 | Logistic Regression | `logistic-regression/` | 🔜 planned |
 | k-Nearest Neighbours | `knn/` | 🔜 planned |
