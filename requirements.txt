@@ -8,3 +8,6 @@ pandas>=2.0
 pillow>=9.0
 ipywidgets>=8.0
 jupyter>=1.0
+# for the llm/ notebooks
+torch>=2.0
+transformers>=4.40

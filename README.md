@@ -13,6 +13,7 @@ Each new idea is introduced only when an example *needs* it. You'll see the simp
 | Topic | Folder | Status |
 |---|---|:-:|
 | **Support Vector Machines** (hard and soft margin, dual, kernels, SMO) | [`svm/`](svm/README.md) | ✅ complete |
+| **Large Language Models and Transformers** (tokens, embeddings, attention, every layer of a transformer, where memory lives, training with RLHF, how ChatGPT generates and reasons) | [`llm/`](llm/README.md) | ✅ complete |
 | Linear Regression | `linear-regression/` | 🔜 planned |
 | Logistic Regression | `logistic-regression/` | 🔜 planned |
 | k-Nearest Neighbours | `knn/` | 🔜 planned |
@@ -24,7 +25,6 @@ Each new idea is introduced only when an example *needs* it. You'll see the simp
 | Neural Networks and Backpropagation | `neural-networks/` | 🔜 planned |
 | Convolutional Neural Networks (CNN) | `cnn/` | 🔜 planned |
 | Recurrent Neural Networks (RNN, LSTM) | `rnn/` | 🔜 planned |
-| Transformers and Attention | `transformers/` | 🔜 planned |
 
 ## 🚀 How to use this repository
 
