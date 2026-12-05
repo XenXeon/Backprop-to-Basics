@@ -898,8 +898,8 @@ def make_bar_chart(name, labels, values, title):
 FUNCTIONS = {f.__name__: f for f in [list_files, read_file, write_file, read_pdf, look_at_image, make_bar_chart]}
 
 
-def schema(name, description, **props):
-    return {"type": "function", "function": {"name": name, "description": description, "parameters": {
+def schema(tool_name, description, /, **props):
+    return {"type": "function", "function": {"name": tool_name, "description": description, "parameters": {
         "type": "object", "properties": props, "required": list(props)}}}
 
 
