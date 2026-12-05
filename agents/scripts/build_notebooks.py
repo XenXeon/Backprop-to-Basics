@@ -702,7 +702,7 @@ for r, p in zip(agent_runs, problems):
 **What to notice.**
 
 - Without tools, the 1.5B model gets most multi-digit products wrong: it is *predicting* digits ([Example 1](../03-example-1-tool-calling.md)).
-- With the calculator, accuracy jumps, because the hard part is now done exactly by code. The remaining failures are the interesting ones: a wrong expression (valid JSON, wrong arithmetic), a skipped tool call, or a two-step problem where the model forgot a step. This is the *"valid isn't the same as correct"* point from the lesson.
+- With the calculator, accuracy jumps from 0% to 95%, because the hard part is now done exactly by code. Look closely at the one remaining failure: the apples question has the farm sell more than it harvested. The calculator correctly returned $-236$, but the model "tidied" that into *236 kg left*. The tool call was perfect; the mistake happened when the model turned the tool result into its answer. Other typical failures are a wrong expression (valid JSON, wrong arithmetic), a skipped tool call, or a forgotten step. This is the *"valid isn't the same as correct"* point from the lesson, and it's why agents check their results.
 - Each loop step re-reads the whole conversation; the transcript shows the context growing.
 
 ## 5. Try your own question
