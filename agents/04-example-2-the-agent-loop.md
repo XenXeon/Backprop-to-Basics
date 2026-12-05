@@ -102,8 +102,8 @@ From 36% to 95%, with the same model. This is why good agents run tests, read ba
 
 [Notebook 03](notebooks/03_agents_real_world.ipynb) runs this exact task with two open models on a CPU.
 
-- **Qwen2.5-3B-Instruct** listed the files, read all three (one per step), wrote `summary.md` and stopped: six model calls, with its context growing 337 → 424 → 543 → 640 → 735 → 857 tokens.
-- **Qwen2.5-1.5B-Instruct** read *only* `east.txt`, then replied *"Summary written to summary.md successfully."* **without ever calling `write_file`**. No file existed.
+- **Qwen2.5-3B-Instruct** listed the files, read `east.txt` and `north.txt` (one per step), wrote `summary.md` and stopped: five model calls, with its context growing 347 → 445 → 573 → 667 → 792 tokens. It never opened `south.txt`; the answer (East, 143 thousand) happened to be right anyway, but only by luck.
+- **Qwen2.5-1.5B-Instruct** listed the files and then, **without reading a single one**, replied *"East and South have the highest revenue."* It never called `write_file`, so no summary existed.
 
 The second failure is typical: a model can *say* it did something it didn't do. A good harness doesn't take the model's word for it; it checks the world (does `summary.md` exist?) and frontier models are trained specifically to verify their claims.
 

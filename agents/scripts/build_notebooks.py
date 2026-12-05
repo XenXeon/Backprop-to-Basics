@@ -954,7 +954,7 @@ for mid, r in results.items():
     print(f"{mid}: {len(r['log'])} calls, {r['seconds']:.0f} s, total input {sum(e['input_tokens'] for e in r['log']):,} tokens → {r['check']}")
 '''),
         md(r"""
-**What to notice.** When this notebook was run, the 1.5B model wrote a final message claiming the summary had been saved, but the harness check shows whether `summary.md` really exists. The 3B model read every report before deciding. A model's *claim* that it did something is not evidence; the harness checks the world. Frontier models are trained heavily on exactly this kind of multi-step task, with rewards that depend on the real outcome, which is a big part of why they're so much more reliable.
+**What to notice.** When this notebook was run, the 1.5B model listed the files and then answered *without reading any of them*, and never wrote `summary.md`; the harness check catches that. The 3B model read two of the three reports and wrote a correct summary, but it skipped `south.txt`, so it was right partly by luck. A model's *claim* that it did something is not evidence; the harness checks the world. Frontier models are trained heavily on exactly this kind of multi-step task, with rewards that depend on the real outcome, which is a big part of why they're so much more reliable.
 
 ## 4. A multimodal task with all six tools
 
@@ -985,7 +985,7 @@ for k, v in checks.items():
     print(f"{k:28} {v}")
 '''),
         md(r"""
-Look at the checks rather than the agent's final message. Small models often skip a step, read a file twice, or mis-transcribe a number. The bigger the task, the more steps, and the more [errors compound](../04-example-2-the-agent-loop.md). That's exactly the gap between a 3B model on a laptop and a frontier model with a production harness.
+Look at the checks rather than the agent's final message. When this notebook was run, the 3B agent passed every check, yet the transcript shows it never read the PDF (it called `list_files` with a file name, got an error, and moved on), so the report misses the new warehouse and the drop in complaints. Its final message also repeats a bullet that says the report *will be* written. Small models often skip a step, read a file twice, or mis-transcribe a number. Checks only catch what they test. The bigger the task, the more steps, and the more [errors compound](../04-example-2-the-agent-loop.md). That's exactly the gap between a 3B model on a laptop and a frontier model with a production harness.
 
 ## 5. Optional: the same agent on Claude
 
